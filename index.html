@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV de Sami Chahbani - Électricien Bâtiment professionnel">
+    <title>Sami Chahbani — Électricien Bâtiment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --electric-yellow: #fbbf24;
+            --electric-orange: #f59e0b;
+            --electric-blue: #0ea5e9;
+            --electric-cyan: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --card: #1e293b;
+            --card-hover: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #22c55e;
+            --gradient-electric: linear-gradient(135deg, var(--electric-yellow) 0%, var(--electric-orange) 100%);
+            --gradient-blue: linear-gradient(135deg, var(--electric-blue) 0%, var(--electric-cyan) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Electric sparks */
+        .spark {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--electric-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 0 10px var(--electric-yellow), 0 0 20px var(--electric-yellow);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-electric);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--electric-yellow);
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: var(--gradient-electric);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 40px 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient-electric);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-subtitle i {
+            color: var(--electric-yellow);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-electric);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--electric-yellow);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(251, 191, 36, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-blue {
+            background: var(--gradient-blue);
+            color: var(--text);
+        }
+
+        .btn-blue:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+        }
+
+        .profile-card {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: var(--gradient-electric);
+            opacity: 0.1;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: var(--gradient-electric);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+            border: 5px solid var(--card);
+            box-shadow: 0 20px 50px rgba(251, 191, 36, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-title {
+            color: var(--electric-yellow);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: var(--darker);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--electric-yellow);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .profile-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--darker);
+            border-radius: 10px;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--electric-yellow);
+        }
+
+        .contact-btn i {
+            color: var(--electric-yellow);
+        }
+
+        /* Floating icons */
+        .floating-icon {
+            position: absolute;
+            background: var(--card);
+            border-radius: 16px;
+            padding: 15px;
+            font-size: 1.5rem;
+            color: var(--electric-yellow);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .floating-icon:nth-child(1) { top: 10%; right: -20px; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 40%; left: -30px; animation-delay: 1s; }
+        .floating-icon:nth-child(3) { bottom: 20%; right: -25px; animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-electric);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 25px;
+            color: var(--dark);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--electric-yellow), var(--electric-blue), var(--electric-cyan));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 30px;
+            background: var(--card);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            border-color: var(--electric-yellow);
+            box-shadow: 0 20px 50px rgba(251, 191, 36, 0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -42px;
+            top: 35px;
+            width: 20px;
+            height: 20px;
+            background: var(--electric-yellow);
+            border-radius: 50%;
+            border: 4px solid var(--darker);
+            box-shadow: 0 0 20px var(--electric-yellow);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-title i {
+            color: var(--electric-yellow);
+        }
+
+        .timeline-date {
+            background: var(--gradient-electric);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .timeline-company {
+            color: var(--electric-blue);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-electric);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-yellow);
+            box-shadow: 0 25px 50px rgba(251, 191, 36, 0.15);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--electric-yellow);
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--darker);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-card-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-electric);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--dark);
+        }
+
+        .info-card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Languages */
+        .language-item {
+            margin-bottom: 20px;
+        }
+
+        .language-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .language-name {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-level {
+            color: var(--text-muted);
+        }
+
+        .language-bar {
+            height: 8px;
+            background: var(--darker);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .language-fill {
+            height: 100%;
+            background: var(--gradient-electric);
+            border-radius: 10px;
+            transition: width 1.5s ease;
+        }
+
+        /* Qualities */
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .quality-item {
+            background: var(--darker);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .quality-item:hover {
+            border-color: var(--electric-yellow);
+            transform: translateY(-5px);
+        }
+
+        .quality-item i {
+            color: var(--electric-yellow);
+            font-size: 1.3rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-electric);
+            opacity: 0.05;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-text {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 60px 40px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--electric-yellow);
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item::before {
+                left: -32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .cta-section {
+                padding: 40px 25px;
+            }
+
+            .floating-icon {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Print */
+        @media print {
+            nav, .bg-animation, .floating-icon {
+                display: none;
+            }
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            <span>Sami Chahbani</span>
+        </div>
+        <div class="nav-links">
+            <a href="#experience" class="nav-link">Expériences</a>
+            <a href="#skills" class="nav-link">Compétences</a>
+            <a href="#formation" class="nav-link">Formation</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <a href="CV_Chahbani_Sami.pdf" download class="nav-btn">
+            <i class="fas fa-download"></i>
+            Télécharger CV
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Électricien<br><span>Professionnel</span></h1>
+                <p class="hero-subtitle">
+                    <i class="fas fa-bolt"></i>
+                    +13 ans d'expérience dans le bâtiment
+                </p>
+                <p class="hero-description">
+                    Spécialisé en courant fort, courant faible et énergies renouvelables. 
+                    Chef d'équipe expérimenté, rigoureux et passionné par mon métier.
+                </p>
+                <div class="hero-buttons">
+                    <a href="CV_Chahbani_Sami.pdf" download class="btn btn-primary">
+                        <i class="fas fa-file-pdf"></i>
+                        Télécharger mon CV
+                    </a>
+                    <a href="tel:+33766415480" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i>
+                        M'appeler
+                    </a>
+                    <a href="mailto:cha.perso@gmail.com" class="btn btn-blue">
+                        <i class="fas fa-envelope"></i>
+                        Email
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="floating-icon"><i class="fas fa-plug"></i></div>
+                <div class="floating-icon"><i class="fas fa-solar-panel"></i></div>
+                <div class="floating-icon"><i class="fas fa-tools"></i></div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">SC</div>
+                    <h2 class="profile-name">Sami Chahbani</h2>
+                    <p class="profile-title">
+                        <i class="fas fa-hard-hat"></i>
+                        Électricien Bâtiment
+                    </p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-number">13+</div>
+                            <div class="stat-label">Années</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">9</div>
+                            <div class="stat-label">Postes</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Langues</div>
+                        </div>
+                    </div>
+                    <div class="profile-contact">
+                        <a href="tel:+33766415480" class="contact-btn">
+                            <i class="fas fa-phone"></i>
+                            07 66 41 54 80
+                        </a>
+                        <a href="mailto:cha.perso@gmail.com" class="contact-btn">
+                            <i class="fas fa-envelope"></i>
+                            cha.perso@gmail.com
+                        </a>
+                        <span class="contact-btn">
+                            <i class="fas fa-map-marker-alt"></i>
+                            25 rue Jean Moulin, 02000 Laon
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-briefcase"></i></div>
+            <h2 class="section-title">Expériences Professionnelles</h2>
+            <p class="section-subtitle">Plus de 13 ans d'expertise dans le domaine électrique</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-wind"></i> Technicien Installateur PAC</h3>
+                    <span class="timeline-date">2025 — Présent</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> ENR POSEO</p>
+                <p class="timeline-desc">Installation et mise en service de pompes à chaleur. Raccordements électriques et hydrauliques. Paramétrage et tests des équipements thermiques.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-users"></i> Chef d'Équipe Électricien</h3>
+                    <span class="timeline-date">2022 — 2024</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> Ets GOMEZ ELEC</p>
+                <p class="timeline-desc">Supervision des travaux gros œuvre. Coordination d'équipe sur chantier. Pose d'appareillages électriques et mise en service des installations.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-wrench"></i> Technicien Maintenance Électrique</h3>
+                    <span class="timeline-date">2018 — 2022</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> Entreprise ATLAS — Bagneux</p>
+                <p class="timeline-desc">Diagnostic de pannes et réparation d'installations électriques. Maintenance préventive et corrective. Rédaction de rapports techniques.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-hard-hat"></i> Chef de Chantier</h3>
+                    <span class="timeline-date">Juillet 2018</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> S2IA</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-city"></i> Chef de Chantier</h3>
+                    <span class="timeline-date">Mars — Mai 2018</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> Tour CBX La Défense</p>
+                <p class="timeline-desc">Tirage de câbles, raccordement réseau informatique et installation de prises RJ45.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-users"></i> Chef d'Équipe</h3>
+                    <span class="timeline-date">Jan — Sept 2017</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-landmark"></i> ITTAKA — Palais de Justice Clichy (92)</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-network-wired"></i> Technicien Réseau Cuivre</h3>
+                    <span class="timeline-date">Sept — Déc 2016</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> C2CALL (sous-traitance S2IA)</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-project-diagram"></i> Technicien Fibre Coaxiale</h3>
+                    <span class="timeline-date">Sept 2015 — Sept 2016</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> RTC</p>
+                <p class="timeline-desc">Intervention sur le réseau fibre coaxiale pour particuliers et professionnels.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title"><i class="fas fa-bolt"></i> Électricien</h3>
+                    <span class="timeline-date">2012 — Juillet 2015</span>
+                </div>
+                <p class="timeline-company"><i class="fas fa-building"></i> RESELEC</p>
+                <p class="timeline-desc">Réalisation d'installations électriques bâtiment. Courant fort et courant faible.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-tools"></i></div>
+            <h2 class="section-title">Compétences Techniques</h2>
+            <p class="section-subtitle">Expertise complète en installations électriques</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Courant Fort</h3>
+                <p>Installation et maintenance des systèmes électriques haute puissance pour bâtiments résidentiels et tertiaires.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Tirage câbles</span>
+                    <span class="skill-tag">Tableaux</span>
+                    <span class="skill-tag">Appareillages</span>
+                    <span class="skill-tag">Normes NF</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-ethernet"></i></div>
+                <h3>Courant Faible</h3>
+                <p>Expertise en réseaux de communication, systèmes de sécurité et installations informatiques.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Réseaux</span>
+                    <span class="skill-tag">Baies info</span>
+                    <span class="skill-tag">RJ45</span>
+                    <span class="skill-tag">Incendie</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-solar-panel"></i></div>
+                <h3>Énergies Renouvelables</h3>
+                <p>Installation de systèmes de chauffage écologiques et économiques pour une transition énergétique réussie.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">PAC</span>
+                    <span class="skill-tag">Hydraulique</span>
+                    <span class="skill-tag">Régulation</span>
+                    <span class="skill-tag">Thermique</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-wrench"></i></div>
+                <h3>Maintenance & Dépannage</h3>
+                <p>Intervention rapide et efficace pour le diagnostic et la réparation de toutes installations électriques.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Diagnostic</span>
+                    <span class="skill-tag">Dépannage</span>
+                    <span class="skill-tag">Préventif</span>
+                    <span class="skill-tag">Correctif</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formation & Languages -->
+    <section class="section" id="formation">
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="info-card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="info-card-title">Formation</h3>
+                </div>
+                <div style="background: var(--darker); padding: 25px; border-radius: 15px;">
+                    <h4 style="font-size: 1.2rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-certificate" style="color: var(--electric-yellow);"></i>
+                        C.A.P. Électricien
+                    </h4>
+                    <p style="color: var(--text-muted); margin-bottom: 8px;">Préparation et Réalisation d'Ouvrages Électriques</p>
+                    <p style="color: var(--electric-blue); font-size: 0.9rem;">
+                        <i class="fas fa-map-marker-alt"></i> GRETA Villeneuve-Saint-Georges — 2010
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="info-card-icon"><i class="fas fa-language"></i></div>
+                    <h3 class="info-card-title">Langues</h3>
+                </div>
+                <div class="language-item">
+                    <div class="language-header">
+                        <span class="language-name"><i class="fas fa-flag" style="color: #0055A4;"></i> Français</span>
+                        <span class="language-level">Natif</span>
+                    </div>
+                    <div class="language-bar">
+                        <div class="language-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="language-item">
+                    <div class="language-header">
+                        <span class="language-name"><i class="fas fa-globe" style="color: var(--electric-yellow);"></i> Arabe</span>
+                        <span class="language-level">Courant</span>
+                    </div>
+                    <div class="language-bar">
+                        <div class="language-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="language-item">
+                    <div class="language-header">
+                        <span class="language-name"><i class="fas fa-flag" style="color: #C8102E;"></i> Anglais</span>
+                        <span class="language-level">Notions</span>
+                    </div>
+                    <div class="language-bar">
+                        <div class="language-fill" style="width: 35%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualities Section -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-icon"><i class="fas fa-star"></i></div>
+            <h2 class="section-title">Qualités & Savoir-être</h2>
+            <p class="section-subtitle">Les valeurs qui guident mon travail au quotidien</p>
+        </div>
+
+        <div class="qualities-grid">
+            <div class="quality-item">
+                <i class="fas fa-check-double"></i>
+                <span>Rigoureux</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-tasks"></i>
+                <span>Méthodique</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-users"></i>
+                <span>Esprit d'équipe</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-user-cog"></i>
+                <span>Autonomie</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Respect des normes</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-file-word"></i>
+                <span>Microsoft Word</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-file-excel"></i>
+                <span>Microsoft Excel</span>
+            </div>
+            <div class="quality-item">
+                <i class="fas fa-hands-helping"></i>
+                <span>Volontariat associatif</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" id="contact">
+        <div class="cta-section">
+            <div class="cta-content">
+                <div class="cta-icon">⚡</div>
+                <h2 class="cta-title">Disponible pour de nouvelles opportunités</h2>
+                <p class="cta-text">
+                    Vous recherchez un électricien expérimenté et passionné ? 
+                    N'hésitez pas à me contacter pour discuter de votre projet.
+                </p>
+                <div class="cta-buttons">
+                    <a href="CV_Chahbani_Sami.pdf" download class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Télécharger mon CV
+                    </a>
+                    <a href="tel:+33766415480" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i>
+                        07 66 41 54 80
+                    </a>
+                    <a href="mailto:cha.perso@gmail.com" class="btn btn-blue">
+                        <i class="fas fa-envelope"></i>
+                        Envoyer un email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon" style="width: 40px; height: 40px; font-size: 1rem;"><i class="fas fa-bolt"></i></div>
+                <span>Sami Chahbani</span>
+            </div>
+            <div class="footer-links">
+                <a href="tel:+33766415480" class="footer-link">
+                    <i class="fas fa-phone"></i>
+                    07 66 41 54 80
+                </a>
+                <a href="mailto:cha.perso@gmail.com" class="footer-link">
+                    <i class="fas fa-envelope"></i>
+                    cha.perso@gmail.com
+                </a>
+                <span class="footer-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Laon, France
+                </span>
+            </div>
+            <p class="footer-copyright">© 2025 Sami Chahbani — Électricien Bâtiment</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .skill-card, .info-card, .quality-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Language bars animation
+        const langObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.language-fill').forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0';
+                        setTimeout(() => fill.style.width = width, 300);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.info-card').forEach(card => langObserver.observe(card));
+
+        // Electric spark effect on mouse move (subtle)
+        let lastSparkTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (Date.now() - lastSparkTime > 100 && Math.random() > 0.95) {
+                createSpark(e.clientX, e.clientY);
+                lastSparkTime = Date.now();
+            }
+        });
+
+        function createSpark(x, y) {
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.left = x + 'px';
+            spark.style.top = y + 'px';
+            document.body.appendChild(spark);
+
+            spark.animate([
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(0)' }
+            ], { duration: 500, easing: 'ease-out' });
+
+            setTimeout(() => spark.remove(), 500);
+        }
+    </script>
+</body>
+</html>
