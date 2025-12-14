@@ -808,6 +808,96 @@
         }
 
         /* Responsive */
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--electric-yellow);
+            margin: 6px 0;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(2, 6, 23, 0.98);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--electric-yellow);
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .mobile-menu a i {
+            color: var(--electric-yellow);
+            width: 30px;
+        }
+
+        .mobile-menu .mobile-download {
+            margin-top: 20px;
+            background: var(--gradient-electric);
+            color: var(--dark);
+        }
+
+        .mobile-menu .mobile-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+
         @media (max-width: 968px) {
             .hero-content {
                 grid-template-columns: 1fr;
@@ -826,8 +916,17 @@
                 justify-content: center;
             }
 
-            .nav-links {
+            .nav-links,
+            .nav-btn {
                 display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: flex;
             }
 
             .timeline {
@@ -917,7 +1016,34 @@
             <i class="fas fa-download"></i>
             Télécharger CV
         </a>
+        <button class="menu-toggle" id="menuToggleBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#experience">
+            <i class="fas fa-briefcase"></i> Expériences
+        </a>
+        <a href="#skills">
+            <i class="fas fa-tools"></i> Compétences
+        </a>
+        <a href="#formation">
+            <i class="fas fa-graduation-cap"></i> Formation
+        </a>
+        <a href="#contact">
+            <i class="fas fa-envelope"></i> Contact
+        </a>
+        <a href="tel:+33766415480">
+            <i class="fas fa-phone"></i> Appeler
+        </a>
+        <a href="CV_Chahbani_Sami.pdf" download class="mobile-download">
+            <i class="fas fa-download"></i> Télécharger CV
+        </a>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -941,7 +1067,7 @@
                         <i class="fas fa-phone"></i>
                         M'appeler
                     </a>
-                    <a href="mailto:cha.perso@gmail.com" class="btn btn-blue">
+                    <a href="/cdn-cgi/l/email-protection#b4d7dcd59ac4d1c6c7dbf4d3d9d5ddd89ad7dbd9" class="btn btn-blue">
                         <i class="fas fa-envelope"></i>
                         Email
                     </a>
@@ -979,9 +1105,9 @@
                             <i class="fas fa-phone"></i>
                             07 66 41 54 80
                         </a>
-                        <a href="mailto:cha.perso@gmail.com" class="contact-btn">
+                        <a href="/cdn-cgi/l/email-protection#492a212867392c3b3a26092e24282025672a2624" class="contact-btn">
                             <i class="fas fa-envelope"></i>
-                            cha.perso@gmail.com
+                            <span class="__cf_email__" data-cfemail="214249400f514453524e61464c40484d0f424e4c">[email&#160;protected]</span>
                         </a>
                         <span class="contact-btn">
                             <i class="fas fa-map-marker-alt"></i>
@@ -1260,7 +1386,7 @@
                         <i class="fas fa-phone"></i>
                         07 66 41 54 80
                     </a>
-                    <a href="mailto:cha.perso@gmail.com" class="btn btn-blue">
+                    <a href="/cdn-cgi/l/email-protection#5a39323b742a3f2829351a3d373b333674393537" class="btn btn-blue">
                         <i class="fas fa-envelope"></i>
                         Envoyer un email
                     </a>
@@ -1281,9 +1407,9 @@
                     <i class="fas fa-phone"></i>
                     07 66 41 54 80
                 </a>
-                <a href="mailto:cha.perso@gmail.com" class="footer-link">
+                <a href="/cdn-cgi/l/email-protection#7c1f141d520c190e0f133c1b111d1510521f1311" class="footer-link">
                     <i class="fas fa-envelope"></i>
-                    cha.perso@gmail.com
+                    <span class="__cf_email__" data-cfemail="14777c753a647166677b547379757d783a777b79">[email&#160;protected]</span>
                 </a>
                 <span class="footer-link">
                     <i class="fas fa-map-marker-alt"></i>
@@ -1294,33 +1420,58 @@
         </div>
     </footer>
 
+
     <script>
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        // Mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.getElementById('menuToggleBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', function() {
+                    menuBtn.classList.toggle('active');
+                    mobileMenu.classList.toggle('active');
+                    
+                    if (mobileMenu.classList.contains('active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+                });
+                
+                // Close menu when clicking mobile menu links
+                document.querySelectorAll('.mobile-menu a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                        menuBtn.classList.remove('active');
+                        document.body.style.overflow = '';
+                    });
+                });
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                var target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
 
-        // Animate elements on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        // Animate on scroll
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1 });
 
-        document.querySelectorAll('.timeline-item, .skill-card, .info-card, .quality-item').forEach(el => {
+        document.querySelectorAll('.timeline-item, .skill-card, .info-card, .quality-item').forEach(function(el) {
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
             el.style.transition = 'all 0.6s ease';
@@ -1328,43 +1479,21 @@
         });
 
         // Language bars animation
-        const langObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        var langObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
                 if (entry.isIntersecting) {
-                    entry.target.querySelectorAll('.language-fill').forEach(fill => {
-                        const width = fill.style.width;
+                    entry.target.querySelectorAll('.language-fill').forEach(function(fill) {
+                        var width = fill.style.width;
                         fill.style.width = '0';
-                        setTimeout(() => fill.style.width = width, 300);
+                        setTimeout(function() { fill.style.width = width; }, 300);
                     });
                 }
             });
         }, { threshold: 0.5 });
 
-        document.querySelectorAll('.info-card').forEach(card => langObserver.observe(card));
-
-        // Electric spark effect on mouse move (subtle)
-        let lastSparkTime = 0;
-        document.addEventListener('mousemove', (e) => {
-            if (Date.now() - lastSparkTime > 100 && Math.random() > 0.95) {
-                createSpark(e.clientX, e.clientY);
-                lastSparkTime = Date.now();
-            }
+        document.querySelectorAll('.info-card').forEach(function(card) {
+            langObserver.observe(card);
         });
-
-        function createSpark(x, y) {
-            const spark = document.createElement('div');
-            spark.className = 'spark';
-            spark.style.left = x + 'px';
-            spark.style.top = y + 'px';
-            document.body.appendChild(spark);
-
-            spark.animate([
-                { opacity: 1, transform: 'scale(1)' },
-                { opacity: 0, transform: 'scale(0)' }
-            ], { duration: 500, easing: 'ease-out' });
-
-            setTimeout(() => spark.remove(), 500);
-        }
     </script>
 </body>
 </html>
